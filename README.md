@@ -47,7 +47,7 @@ Os três últimos são privados.
 Em um sistema RAG, documentos são convertidos em embeddings e armazenados para busca. A consulta recupera os trechos mais relevantes, que seguem como contexto para o modelo de linguagem.
 
 <p align="center">
-  <img src="./assets/rag-vector-search.svg" width="100%" alt="Animação conceitual de embeddings atravessando camadas de busca vetorial; o ramo selecionado conduz os trechos relevantes ao contexto do RAG." />
+  <img src="./assets/rag-vector-search-v2.svg" width="100%" alt="Animação conceitual de embeddings atravessando camadas de busca vetorial; o ramo selecionado conduz os trechos relevantes ao contexto do RAG." />
 </p>
 
 | Projeto | O que exploro |
