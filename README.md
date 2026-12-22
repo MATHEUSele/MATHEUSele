@@ -27,6 +27,16 @@ Construo soluções que conectam modelos de linguagem, recuperação estruturada
 
 ---
 
+### Automação com n8n
+
+<p align="center">
+  <a href="https://matheusele.github.io/portfolio/n8n.html">
+    <img src="./assets/n8n-workflow.svg" width="100%" alt="Demonstração animada de um workflow n8n: Webhook, Process Data e Response. Clique para explorar a demonstração interativa." />
+  </a>
+</p>
+
+---
+
 ### Áreas de Atuação & Engenharia
 
 | Frente | Foco Técnico |
