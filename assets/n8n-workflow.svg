@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="908" height="226" viewBox="0 0 908 226" role="img" aria-labelledby="title desc">
+<title id="title">Automação com n8n — workflow animado</title>
+<desc id="desc">Simulação repetida do fluxo Webhook POST, Process Data e Response 200 OK. Os nós são ativados em sequência, uma luz percorre as conexões e os nós recebem uma confirmação verde.</desc>
+<defs>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#697386" opacity=".25"/></pattern>
+ <clipPath id="frame"><rect x="1" y="1" width="906" height="224" rx="15"/></clipPath>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 6 3.5 0 7" fill="none" stroke="#788297" stroke-width="1.3"/></marker>
+</defs>
+<style>
+ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+ #node0 .surface { animation: node0 8s linear infinite; }
+#node0 .check { animation: check0 8s linear infinite; }
+@keyframes node0 { 0% { stroke:#3e424d; fill:#262933; } 0.1%, 17.9% { stroke:#ff8a75; fill:#343039; } 18%, 95% { stroke:#4ade80; fill:#25332e; } 96%,100% { stroke:#3e424d; fill:#262933; } }
+@keyframes check0 { 0%,17.9% { opacity:0; } 18%,95% { opacity:1; } 96%,100% { opacity:0; } }
+#node1 .surface { animation: node1 8s linear infinite; }
+#node1 .check { animation: check1 8s linear infinite; }
+@keyframes node1 { 0%, 30.9% { stroke:#3e424d; fill:#262933; } 31%, 48.9% { stroke:#67e8f9; fill:#343039; } 49%, 95% { stroke:#4ade80; fill:#25332e; } 96%,100% { stroke:#3e424d; fill:#262933; } }
+@keyframes check1 { 0%,48.9% { opacity:0; } 49%,95% { opacity:1; } 96%,100% { opacity:0; } }
+#node2 .surface { animation: node2 8s linear infinite; }
+#node2 .check { animation: check2 8s linear infinite; }
+@keyframes node2 { 0%, 61.9% { stroke:#3e424d; fill:#262933; } 62%, 77.9% { stroke:#c084fc; fill:#343039; } 78%, 95% { stroke:#4ade80; fill:#25332e; } 96%,100% { stroke:#3e424d; fill:#262933; } }
+@keyframes check2 { 0%,77.9% { opacity:0; } 78%,95% { opacity:1; } 96%,100% { opacity:0; } }
+ .connection { fill:none; stroke:#4d5668; stroke-width:2; }
+ #flow0 { animation: link0 8s linear infinite; }
+ #flow1 { animation: link1 8s linear infinite; }
+ @keyframes link0 { 0%,17.9% {stroke:#4d5668;} 18%,30.9% {stroke:#ff8a75;} 31%,95% {stroke:#4ade80;} 96%,100% {stroke:#4d5668;} }
+ @keyframes link1 { 0%,48.9% {stroke:#4d5668;} 49%,61.9% {stroke:#ff8a75;} 62%,95% {stroke:#4ade80;} 96%,100% {stroke:#4d5668;} }
+ #pulse0 { animation: transfer0 8s linear infinite; }
+ #pulse1 { animation: transfer1 8s linear infinite; }
+ @keyframes transfer0 { 0%,17.9% {opacity:0;transform:translateX(0);} 18% {opacity:1;transform:translateX(0);} 30.9% {opacity:1;transform:translateX(91px);} 31%,100% {opacity:0;transform:translateX(91px);} }
+ @keyframes transfer1 { 0%,48.9% {opacity:0;transform:translateX(0);} 49% {opacity:1;transform:translateX(0);} 61.9% {opacity:1;transform:translateX(91px);} 62%,100% {opacity:0;transform:translateX(91px);} }
+ #running { animation: running 8s linear infinite; }
+ #completed { animation: completed 8s linear infinite; }
+ @keyframes running { 0%,77.9% {opacity:1;} 78%,100% {opacity:0;} }
+ @keyframes completed { 0%,77.9% {opacity:0;} 78%,95% {opacity:1;} 96%,100% {opacity:0;} }
+ @media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; }
+  #running { opacity:0; }
+  #completed { opacity:1; }
+  .check { opacity:1; }
+ }
+</style>
+<g clip-path="url(#frame)">
+ <rect width="908" height="226" fill="#18191f"/>
+ <rect y="47" width="908" height="179" fill="url(#grid)"/>
+ <rect width="908" height="47" fill="#22242e"/>
+ <path d="M0 47H908" stroke="#3a3d48"/>
+ <g transform="translate(21 12)" stroke="#ff8a75" stroke-width="2" fill="none" stroke-linecap="round">
+   <path d="M5 11h7m6 0h5l5-7m-5 7 5 7"/>
+   <circle cx="3" cy="11" r="3"/><circle cx="15" cy="11" r="3"/><circle cx="30" cy="4" r="3"/><circle cx="30" cy="18" r="3"/>
+ </g>
+ <text x="65" y="29" font-size="15" font-weight="700" fill="#ff9b8e">n8n</text>
+ <text x="99" y="29" font-size="14" fill="#cbd5e1">Workflow de automação</text>
+ <rect x="715" y="10" width="171" height="27" rx="13.5" fill="#15171e" stroke="#3f444f"/>
+ <g id="running"><circle cx="734" cy="23.5" r="4" fill="#ff8a75" filter="url(#glow)"/><text x="745" y="28" font-size="12" font-weight="600" fill="#ffb4a8">Executando…</text></g>
+ <g id="completed" opacity="0"><circle cx="734" cy="23.5" r="4" fill="#4ade80"/><text x="745" y="28" font-size="12" font-weight="600" fill="#86efac">Fluxo concluído</text></g>
+ <path id="flow0" class="connection" d="M242 136 H349" marker-end="url(#arrow)"/>
+ <path id="flow1" class="connection" d="M554 136 H661" marker-end="url(#arrow)"/>
+ <g id="pulse0" opacity="0"><circle cx="252" cy="136" r="5" fill="#ff8a75" filter="url(#glow)"/><circle cx="252" cy="136" r="2" fill="#fff"/></g>
+ <g id="pulse1" opacity="0"><circle cx="564" cy="136" r="5" fill="#ff8a75" filter="url(#glow)"/><circle cx="564" cy="136" r="2" fill="#fff"/></g>
+   <g id="node0" transform="translate(42 88)">
+    <rect class="surface" width="200" height="96" rx="12" fill="#262933" stroke="#3e424d" stroke-width="2"/>
+    <rect x="15" y="22" width="46" height="46" rx="10" fill="#ff8a75" fill-opacity=".11" stroke="#ff8a75" stroke-opacity=".62"/>
+    <g transform="translate(26 33)" fill="none" stroke="#ff8a75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v5m0 0-5 8m5-8 5 8M7 19h10"/><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="19" r="2.5"/><circle cx="18.5" cy="19" r="2.5"/></g>
+    <text x="73" y="43" font-size="17" font-weight="700" fill="#f8fafc">Webhook</text>
+    <text x="73" y="64" font-size="13" font-weight="500" fill="#aab4c5">POST · Trigger</text>
+    
+    <circle cx="200" cy="48" r="5" fill="#242730" stroke="#8490a1" stroke-width="2"/>
+    <g class="check" opacity="0" transform="translate(183 15)">
+      <circle r="9" fill="#4ade80"/>
+      <path d="m-4 0 3 3 5-6" fill="none" stroke="#142e1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="node1" transform="translate(354 88)">
+    <rect class="surface" width="200" height="96" rx="12" fill="#262933" stroke="#3e424d" stroke-width="2"/>
+    <rect x="15" y="22" width="46" height="46" rx="10" fill="#67e8f9" fill-opacity=".11" stroke="#67e8f9" stroke-opacity=".62"/>
+    <g transform="translate(26 33)" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></g>
+    <text x="73" y="43" font-size="17" font-weight="700" fill="#f8fafc">Process Data</text>
+    <text x="73" y="64" font-size="13" font-weight="500" fill="#aab4c5">Transform</text>
+    <circle cx="0" cy="48" r="5" fill="#242730" stroke="#8490a1" stroke-width="2"/>
+    <circle cx="200" cy="48" r="5" fill="#242730" stroke="#8490a1" stroke-width="2"/>
+    <g class="check" opacity="0" transform="translate(183 15)">
+      <circle r="9" fill="#4ade80"/>
+      <path d="m-4 0 3 3 5-6" fill="none" stroke="#142e1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="node2" transform="translate(666 88)">
+    <rect class="surface" width="200" height="96" rx="12" fill="#262933" stroke="#3e424d" stroke-width="2"/>
+    <rect x="15" y="22" width="46" height="46" rx="10" fill="#c084fc" fill-opacity=".11" stroke="#c084fc" stroke-opacity=".62"/>
+    <g transform="translate(26 33)" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></g>
+    <text x="73" y="43" font-size="17" font-weight="700" fill="#f8fafc">Response</text>
+    <text x="73" y="64" font-size="13" font-weight="500" fill="#aab4c5">200 OK</text>
+    <circle cx="0" cy="48" r="5" fill="#242730" stroke="#8490a1" stroke-width="2"/>
+    
+    <g class="check" opacity="0" transform="translate(183 15)">
+      <circle r="9" fill="#4ade80"/>
+      <path d="m-4 0 3 3 5-6" fill="none" stroke="#142e1f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</g>
+<rect x="1" y="1" width="906" height="224" rx="15" stroke="#3e414c" stroke-width="1.5" fill="none"/>
+</svg>
