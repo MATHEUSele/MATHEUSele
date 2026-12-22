@@ -17,6 +17,12 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="https://open.spotify.com/track/2NHkwSwm6C6eAX3z6xm7Uy?utm_source=openai&amp;utm_medium=chatgpt&amp;go=1&amp;nap_web=1&amp;request_id=9cb40879-d3ea-445f-8482-1d5d2948a475">
+    <img src="./assets/spotify-demo.svg" width="540" alt="Spotify — Resonance, Home (música de exemplo). Clique para ouvir no Spotify." />
+  </a>
+</p>
+
 ---
 
 ### Sobre Mim
