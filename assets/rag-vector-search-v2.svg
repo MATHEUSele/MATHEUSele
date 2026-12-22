@@ -1,0 +1,560 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <!-- Fundo quase preto / grafite -->
+    <radialGradient id="bg-grad" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#111622"/>
+      <stop offset="60%" stop-color="#090c12"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </radialGradient>
+
+    <!-- Brilho sutil dos planos em perspectiva -->
+    <linearGradient id="plane-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- Gradiente da nuvem base -->
+    <radialGradient id="cloud-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gradiente do feixe de consulta -->
+    <linearGradient id="query-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#a3e635"/>
+    </linearGradient>
+
+    <!-- Gradiente das conexões recuperadas -->
+    <linearGradient id="lime-link" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#bef264"/>
+    </linearGradient>
+
+    <!-- Gradiente de convergência para o contexto do LLM -->
+    <linearGradient id="ctx-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+
+    <!-- Brilho sutil (glow) -->
+    <filter id="glow-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-strong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Caminhos de referência para partículas em movimento -->
+    <path id="p-query" d="M 108,256 C 176,256 208,202 284,192 C 334,186 350,248 386,252"/>
+    <path id="p-ret-1" d="M 374,186 C 468,186 520,184 610,184"/>
+    <path id="p-ret-2" d="M 356,246 C 455,246 515,258 610,258"/>
+    <path id="p-ret-3" d="M 418,266 C 490,266 535,258 610,258"/>
+    <path id="p-ret-4" d="M 406,334 C 488,334 532,332 610,332"/>
+    <path id="p-ctx-1" d="M 714,184 C 756,184 756,242 786,250"/>
+    <path id="p-ctx-2" d="M 714,258 L 786,258"/>
+    <path id="p-ctx-3" d="M 714,332 C 756,332 756,274 786,266"/>
+  </defs>
+
+  <style>
+    /* Loop perfeito de 7 segundos */
+    .rise-l1 {
+      animation: riseL1 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .rise-l2 {
+      animation: riseL2 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .rise-l3 {
+      animation: riseL3 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes riseL1 {
+      0%, 5% { transform: translateY(96px); }
+      19%, 86% { transform: translateY(0px); }
+      96%, 100% { transform: translateY(96px); }
+    }
+    @keyframes riseL2 {
+      0%, 7% { transform: translateY(182px); }
+      22%, 86% { transform: translateY(0px); }
+      96%, 100% { transform: translateY(182px); }
+    }
+    @keyframes riseL3 {
+      0%, 9% { transform: translateY(264px); }
+      25%, 86% { transform: translateY(0px); }
+      96%, 100% { transform: translateY(264px); }
+    }
+
+    .mesh-fade {
+      animation: meshFade 7s ease-in-out infinite;
+    }
+    @keyframes meshFade {
+      0%, 14% { opacity: 0; }
+      24%, 85% { opacity: 0.42; }
+      94%, 100% { opacity: 0; }
+    }
+
+    .risers-fade {
+      animation: risersFade 7s ease-in-out infinite;
+    }
+    @keyframes risersFade {
+      0%, 5% { opacity: 0; }
+      14%, 25% { opacity: 0.45; }
+      32%, 100% { opacity: 0; }
+    }
+
+    .query-draw {
+      stroke-dasharray: 100;
+      animation: queryDraw 7s ease-in-out infinite;
+    }
+    @keyframes queryDraw {
+      0%, 24% { stroke-dashoffset: 100; opacity: 0; }
+      26% { opacity: 0.95; }
+      40% { stroke-dashoffset: 0; opacity: 0.95; }
+      84% { stroke-dashoffset: 0; opacity: 0.45; }
+      94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .query-origin {
+      animation: queryOrigin 7s ease-in-out infinite;
+    }
+    @keyframes queryOrigin {
+      0%, 22% { opacity: 0.25; }
+      26%, 45% { opacity: 1; }
+      84% { opacity: 0.5; }
+      94%, 100% { opacity: 0.25; }
+    }
+
+    .hit-fade {
+      animation: hitFade 7s ease-in-out infinite;
+    }
+    @keyframes hitFade {
+      0%, 38% { opacity: 0; }
+      44%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+
+    .ret-draw {
+      stroke-dasharray: 100;
+      animation: retDraw 7s ease-in-out infinite;
+    }
+    @keyframes retDraw {
+      0%, 48% { stroke-dashoffset: 100; opacity: 0; }
+      50% { opacity: 0.95; }
+      62%, 86% { stroke-dashoffset: 0; opacity: 0.95; }
+      94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .card-active-1 { animation: cardOn1 7s ease-in-out infinite; }
+    .card-active-2 { animation: cardOn2 7s ease-in-out infinite; }
+    .card-active-3 { animation: cardOn3 7s ease-in-out infinite; }
+    @keyframes cardOn1 {
+      0%, 56% { opacity: 0; }
+      62%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes cardOn2 {
+      0%, 58% { opacity: 0; }
+      64%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes cardOn3 {
+      0%, 60% { opacity: 0; }
+      66%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+
+    .ctx-draw {
+      stroke-dasharray: 100;
+      animation: ctxDraw 7s ease-in-out infinite;
+    }
+    @keyframes ctxDraw {
+      0%, 64% { stroke-dashoffset: 100; opacity: 0; }
+      66% { opacity: 0.95; }
+      76%, 87% { stroke-dashoffset: 0; opacity: 0.95; }
+      95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .llm-active {
+      animation: llmOn 7s ease-in-out infinite;
+    }
+    @keyframes llmOn {
+      0%, 71% { opacity: 0; }
+      78%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    .base-pulse {
+      animation: basePulse 7s ease-in-out infinite;
+    }
+    @keyframes basePulse {
+      0%, 100% { opacity: 0.95; }
+      22%, 84% { opacity: 0.45; }
+    }
+  </style>
+
+  <!-- Fundo e grade de engenharia sutil -->
+  <rect width="960" height="540" fill="url(#bg-grad)"/>
+  <g stroke="#1a2230" stroke-width="0.75" opacity="0.45">
+    <line x1="60" y1="108" x2="900" y2="108"/>
+    <line x1="60" y1="184" x2="900" y2="184"/>
+    <line x1="60" y1="258" x2="900" y2="258"/>
+    <line x1="60" y1="332" x2="900" y2="332"/>
+    <line x1="60" y1="408" x2="900" y2="408"/>
+    <line x1="160" y1="54" x2="160" y2="486"/>
+    <line x1="265" y1="54" x2="265" y2="486"/>
+    <line x1="365" y1="54" x2="365" y2="486"/>
+    <line x1="465" y1="54" x2="465" y2="486"/>
+    <line x1="565" y1="54" x2="565" y2="486"/>
+    <line x1="662" y1="54" x2="662" y2="486"/>
+    <line x1="760" y1="54" x2="760" y2="486"/>
+    <line x1="860" y1="54" x2="860" y2="486"/>
+  </g>
+
+  <!-- Moldura de área segura -->
+  <rect x="44" y="36" width="872" height="468" rx="14" stroke="#222d3f" stroke-width="1"/>
+  <g stroke="#38bdf8" stroke-width="1.5" opacity="0.5">
+    <path d="M 44,58 L 44,36 L 66,36"/>
+    <path d="M 894,36 L 916,36 L 916,58"/>
+    <path d="M 44,482 L 44,504 L 66,504"/>
+    <path d="M 894,504 L 916,504 L 916,482"/>
+  </g>
+
+  <!-- Indicadores discretos de fluxo no topo (sem texto) -->
+  <g opacity="0.55">
+    <line x1="108" y1="74" x2="146" y2="74" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="322" y1="74" x2="408" y2="74" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="636" y1="74" x2="688" y2="74" stroke="#a3e635" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="806" y1="74" x2="850" y2="74" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="108" cy="74" r="2.2" fill="#22d3ee"/>
+    <circle cx="365" cy="74" r="2.2" fill="#a855f7"/>
+    <circle cx="662" cy="74" r="2.2" fill="#a3e635"/>
+    <circle cx="828" cy="74" r="2.2" fill="#22d3ee"/>
+  </g>
+
+  <!-- Nuvem base de embeddings (inferior) -->
+  <ellipse cx="365" cy="444" rx="185" ry="42" fill="url(#cloud-glow)"/>
+  <ellipse cx="365" cy="444" rx="166" ry="26" stroke="#263348" stroke-width="1" stroke-dasharray="3 5"/>
+
+  <g class="base-pulse">
+    <circle cx="222" cy="442" r="2.6" fill="#22d3ee"/>
+    <circle cx="238" cy="456" r="2.2" fill="#ec4899"/>
+    <circle cx="256" cy="434" r="2.8" fill="#a855f7"/>
+    <circle cx="272" cy="450" r="2.1" fill="#facc15"/>
+    <circle cx="290" cy="438" r="2.5" fill="#22d3ee"/>
+    <circle cx="308" cy="458" r="2.4" fill="#a855f7"/>
+    <circle cx="326" cy="432" r="2.2" fill="#ec4899"/>
+    <circle cx="344" cy="452" r="2.9" fill="#facc15"/>
+    <circle cx="362" cy="440" r="2.4" fill="#22d3ee"/>
+    <circle cx="382" cy="456" r="2.6" fill="#ec4899"/>
+    <circle cx="400" cy="434" r="2.2" fill="#a855f7"/>
+    <circle cx="418" cy="450" r="2.7" fill="#22d3ee"/>
+    <circle cx="436" cy="438" r="2.4" fill="#facc15"/>
+    <circle cx="454" cy="455" r="2.2" fill="#a855f7"/>
+    <circle cx="472" cy="435" r="2.8" fill="#ec4899"/>
+    <circle cx="490" cy="448" r="2.3" fill="#22d3ee"/>
+    <circle cx="508" cy="441" r="2.1" fill="#facc15"/>
+    <circle cx="336" cy="446" r="2.0" fill="#a855f7"/>
+    <circle cx="394" cy="446" r="2.0" fill="#22d3ee"/>
+    <circle cx="278" cy="432" r="1.9" fill="#ec4899"/>
+    <circle cx="446" cy="446" r="1.9" fill="#22d3ee"/>
+  </g>
+
+  <!-- Guias verticais da estrutura 3D -->
+  <g stroke="#2a384e" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55">
+    <line x1="175" y1="368" x2="190" y2="198"/>
+    <line x1="555" y1="368" x2="540" y2="198"/>
+    <line x1="218" y1="316" x2="230" y2="152"/>
+    <line x1="512" y1="316" x2="500" y2="152"/>
+  </g>
+
+  <!-- Rastros sutis dos pontos subindo -->
+  <g class="risers-fade" stroke-width="0.9" stroke-dasharray="2 4">
+    <line x1="242" y1="444" x2="242" y2="348" stroke="#22d3ee"/>
+    <line x1="295" y1="444" x2="295" y2="330" stroke="#a855f7"/>
+    <line x1="356" y1="444" x2="356" y2="246" stroke="#facc15"/>
+    <line x1="374" y1="444" x2="374" y2="186" stroke="#22d3ee"/>
+    <line x1="406" y1="444" x2="406" y2="334" stroke="#facc15"/>
+    <line x1="418" y1="444" x2="418" y2="266" stroke="#ec4899"/>
+    <line x1="472" y1="444" x2="472" y2="248" stroke="#22d3ee"/>
+  </g>
+
+  <!-- CAMADA 1 (inferior em perspectiva) -->
+  <g>
+    <polygon points="175,368 555,368 512,316 218,316" fill="url(#plane-fill)" stroke="#334155" stroke-width="1.1"/>
+    <g stroke="#283548" stroke-width="0.7" opacity="0.65">
+      <line x1="196" y1="342" x2="534" y2="342"/>
+      <line x1="270" y1="368" x2="292" y2="316"/>
+      <line x1="365" y1="368" x2="365" y2="316"/>
+      <line x1="460" y1="368" x2="438" y2="316"/>
+    </g>
+    <g class="mesh-fade" stroke="#475569" stroke-width="0.9">
+      <line x1="242" y1="348" x2="295" y2="330"/>
+      <line x1="295" y1="330" x2="348" y2="354"/>
+      <line x1="348" y1="354" x2="406" y2="334"/>
+      <line x1="406" y1="334" x2="466" y2="350"/>
+      <line x1="264" y1="324" x2="295" y2="330"/>
+      <line x1="315" y1="358" x2="348" y2="354"/>
+      <line x1="406" y1="334" x2="440" y2="326"/>
+    </g>
+    <g class="rise-l1">
+      <circle cx="242" cy="348" r="3.6" fill="#22d3ee"/>
+      <circle cx="295" cy="330" r="3.6" fill="#a855f7"/>
+      <circle cx="348" cy="354" r="3.5" fill="#ec4899"/>
+      <circle cx="406" cy="334" r="3.9" fill="#facc15"/>
+      <circle cx="466" cy="350" r="3.5" fill="#22d3ee"/>
+      <circle cx="315" cy="358" r="3.0" fill="#facc15"/>
+      <circle cx="440" cy="326" r="3.0" fill="#a855f7"/>
+      <circle cx="264" cy="324" r="3.0" fill="#ec4899"/>
+    </g>
+  </g>
+
+  <!-- CAMADA 2 (intermediária em perspectiva) -->
+  <g>
+    <polygon points="182,282 548,282 506,232 224,232" fill="url(#plane-fill)" stroke="#38475e" stroke-width="1.1"/>
+    <g stroke="#283548" stroke-width="0.7" opacity="0.65">
+      <line x1="203" y1="257" x2="527" y2="257"/>
+      <line x1="274" y1="282" x2="294" y2="232"/>
+      <line x1="365" y1="282" x2="365" y2="232"/>
+      <line x1="456" y1="282" x2="436" y2="232"/>
+    </g>
+    <g class="mesh-fade" stroke="#475569" stroke-width="0.9">
+      <line x1="248" y1="256" x2="304" y2="270"/>
+      <line x1="304" y1="270" x2="356" y2="246"/>
+      <line x1="356" y1="246" x2="418" y2="266"/>
+      <line x1="418" y1="266" x2="472" y2="248"/>
+      <line x1="248" y1="256" x2="278" y2="242"/>
+      <line x1="278" y1="242" x2="356" y2="246"/>
+      <line x1="356" y1="246" x2="388" y2="274"/>
+      <line x1="388" y1="274" x2="418" y2="266"/>
+    </g>
+    <g class="rise-l2">
+      <circle cx="248" cy="256" r="3.6" fill="#a855f7"/>
+      <circle cx="304" cy="270" r="3.5" fill="#22d3ee"/>
+      <circle cx="356" cy="246" r="3.9" fill="#facc15"/>
+      <circle cx="418" cy="266" r="3.9" fill="#ec4899"/>
+      <circle cx="472" cy="248" r="3.6" fill="#22d3ee"/>
+      <circle cx="278" cy="242" r="3.0" fill="#ec4899"/>
+      <circle cx="388" cy="274" r="3.1" fill="#a855f7"/>
+    </g>
+  </g>
+
+  <!-- CAMADA 3 (superior em perspectiva) -->
+  <g>
+    <polygon points="190,198 540,198 500,152 230,152" fill="url(#plane-fill)" stroke="#40516b" stroke-width="1.15"/>
+    <g stroke="#2a384e" stroke-width="0.7" opacity="0.65">
+      <line x1="210" y1="175" x2="520" y2="175"/>
+      <line x1="278" y1="198" x2="298" y2="152"/>
+      <line x1="365" y1="198" x2="365" y2="152"/>
+      <line x1="452" y1="198" x2="432" y2="152"/>
+    </g>
+    <g class="mesh-fade" stroke="#475569" stroke-width="0.9">
+      <line x1="256" y1="178" x2="316" y2="166"/>
+      <line x1="316" y1="166" x2="374" y2="186"/>
+      <line x1="374" y1="186" x2="434" y2="168"/>
+      <line x1="434" y1="168" x2="476" y2="184"/>
+      <line x1="256" y1="178" x2="292" y2="188"/>
+      <line x1="292" y1="188" x2="374" y2="186"/>
+    </g>
+    <g class="rise-l3">
+      <circle cx="256" cy="178" r="3.6" fill="#facc15"/>
+      <circle cx="316" cy="166" r="3.5" fill="#ec4899"/>
+      <circle cx="374" cy="186" r="3.9" fill="#22d3ee"/>
+      <circle cx="434" cy="168" r="3.6" fill="#a855f7"/>
+      <circle cx="476" cy="184" r="3.5" fill="#facc15"/>
+      <circle cx="292" cy="188" r="3.0" fill="#22d3ee"/>
+    </g>
+  </g>
+
+  <!-- Conexões sutis entre camadas (índice hierárquico) -->
+  <g class="mesh-fade" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="2 4">
+    <line x1="374" y1="186" x2="356" y2="246"/>
+    <line x1="356" y1="246" x2="406" y2="334"/>
+    <line x1="434" y1="168" x2="418" y2="266"/>
+    <line x1="256" y1="178" x2="248" y2="256"/>
+  </g>
+
+  <!-- Origem da consulta (ponto / feixe de luz) -->
+  <g class="query-origin">
+    <circle cx="108" cy="256" r="14" stroke="#22d3ee" stroke-width="1" opacity="0.45"/>
+    <circle cx="108" cy="256" r="5" fill="#e0f2fe" filter="url(#glow-soft)"/>
+  </g>
+
+  <!-- Feixe da consulta atravessando a estrutura -->
+  <path class="query-draw" pathLength="100" d="M 108,256 C 176,256 208,202 284,192 C 334,186 350,248 386,252" stroke="url(#query-grad)" stroke-width="2" stroke-linecap="round" filter="url(#glow-soft)"/>
+
+  <!-- Ponto luminoso da consulta em deslocamento -->
+  <circle r="4.5" fill="#ecfeff" filter="url(#glow-strong)" opacity="0">
+    <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;0.40;1" keyPoints="0;0;1;1">
+      <mpath href="#p-query"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.24;0.27;0.41;0.84;0.94;1" values="0;0;1;1;0.6;0;0"/>
+  </circle>
+
+  <!-- Busca de vizinhos próximos e destaque em verde-limão -->
+  <g class="hit-fade">
+    <!-- Anel de proximidade expandindo -->
+    <circle cx="386" cy="252" r="12" stroke="#a3e635" stroke-width="1.3" opacity="0">
+      <animate attributeName="r" dur="7s" repeatCount="indefinite" keyTimes="0;0.39;0.54;1" values="8;8;64;64"/>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.39;0.43;0.54;1" values="0;0;0.75;0;0"/>
+    </circle>
+
+    <!-- Ligações curtas da consulta aos vetores selecionados -->
+    <g stroke="#a3e635" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75">
+      <line x1="386" y1="252" x2="374" y2="186"/>
+      <line x1="386" y1="252" x2="356" y2="246"/>
+      <line x1="386" y1="252" x2="418" y2="266"/>
+      <line x1="386" y1="252" x2="406" y2="334"/>
+    </g>
+
+    <!-- Ponto da consulta ancorado -->
+    <circle cx="386" cy="252" r="4.5" fill="#ecfccb" filter="url(#glow-soft)"/>
+
+    <!-- 4 vetores destacados em verde-limão -->
+    <g filter="url(#glow-strong)">
+      <circle cx="374" cy="186" r="10" stroke="#a3e635" stroke-width="1.4" opacity="0.8"/>
+      <circle cx="374" cy="186" r="4.8" fill="#a3e635"/>
+
+      <circle cx="356" cy="246" r="10" stroke="#a3e635" stroke-width="1.4" opacity="0.8"/>
+      <circle cx="356" cy="246" r="4.8" fill="#a3e635"/>
+
+      <circle cx="418" cy="266" r="10" stroke="#a3e635" stroke-width="1.4" opacity="0.8"/>
+      <circle cx="418" cy="266" r="4.8" fill="#a3e635"/>
+
+      <circle cx="406" cy="334" r="10" stroke="#a3e635" stroke-width="1.4" opacity="0.8"/>
+      <circle cx="406" cy="334" r="4.8" fill="#a3e635"/>
+    </g>
+  </g>
+
+  <!-- Conexões iluminadas: vetores -> cartões de trechos -->
+  <g stroke="url(#lime-link)" stroke-width="1.7" stroke-linecap="round" filter="url(#glow-soft)">
+    <path class="ret-draw" pathLength="100" d="M 374,186 C 468,186 520,184 610,184"/>
+    <path class="ret-draw" pathLength="100" d="M 356,246 C 455,246 515,258 610,258"/>
+    <path class="ret-draw" pathLength="100" d="M 418,266 C 490,266 535,258 610,258"/>
+    <path class="ret-draw" pathLength="100" d="M 406,334 C 488,334 532,332 610,332"/>
+  </g>
+
+  <!-- Pulsos viajando para os cartões -->
+  <g fill="#ecfccb" filter="url(#glow-soft)">
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.49;0.62;1" keyPoints="0;0;1;1"><mpath href="#p-ret-1"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.48;0.50;0.61;0.64;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.50;0.63;1" keyPoints="0;0;1;1"><mpath href="#p-ret-2"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.49;0.51;0.62;0.65;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.51;0.64;1" keyPoints="0;0;1;1"><mpath href="#p-ret-3"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.50;0.52;0.63;0.66;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.52;0.65;1" keyPoints="0;0;1;1"><mpath href="#p-ret-4"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.51;0.53;0.64;0.67;1" values="0;0;1;1;0;0"/>
+    </circle>
+  </g>
+
+  <!-- Cartões de trechos de documentos recuperados -->
+  <!-- Cartão 1 -->
+  <g>
+    <rect x="610" y="156" width="104" height="56" rx="8" fill="#101620" stroke="#2c3a4f" stroke-width="1.2"/>
+    <rect x="622" y="170" width="54" height="4" rx="2" fill="#2d3b52"/>
+    <rect x="622" y="182" width="76" height="4" rx="2" fill="#243043"/>
+    <rect x="622" y="194" width="44" height="4" rx="2" fill="#243043"/>
+    <g class="card-active-1">
+      <rect x="610" y="156" width="104" height="56" rx="8" stroke="#a3e635" stroke-width="1.5" filter="url(#glow-soft)"/>
+      <rect x="610" y="166" width="3.5" height="36" rx="1.75" fill="#a3e635"/>
+      <rect x="622" y="170" width="54" height="4" rx="2" fill="#bef264"/>
+      <rect x="622" y="182" width="76" height="4" rx="2" fill="#64748b"/>
+      <rect x="622" y="194" width="44" height="4" rx="2" fill="#475569"/>
+    </g>
+  </g>
+
+  <!-- Cartão 2 -->
+  <g>
+    <rect x="610" y="230" width="104" height="56" rx="8" fill="#101620" stroke="#2c3a4f" stroke-width="1.2"/>
+    <rect x="622" y="244" width="66" height="4" rx="2" fill="#2d3b52"/>
+    <rect x="622" y="256" width="78" height="4" rx="2" fill="#243043"/>
+    <rect x="622" y="268" width="52" height="4" rx="2" fill="#243043"/>
+    <g class="card-active-2">
+      <rect x="610" y="230" width="104" height="56" rx="8" stroke="#a3e635" stroke-width="1.5" filter="url(#glow-soft)"/>
+      <rect x="610" y="240" width="3.5" height="36" rx="1.75" fill="#a3e635"/>
+      <rect x="622" y="244" width="66" height="4" rx="2" fill="#bef264"/>
+      <rect x="622" y="256" width="78" height="4" rx="2" fill="#64748b"/>
+      <rect x="622" y="268" width="52" height="4" rx="2" fill="#475569"/>
+    </g>
+  </g>
+
+  <!-- Cartão 3 -->
+  <g>
+    <rect x="610" y="304" width="104" height="56" rx="8" fill="#101620" stroke="#2c3a4f" stroke-width="1.2"/>
+    <rect x="622" y="318" width="58" height="4" rx="2" fill="#2d3b52"/>
+    <rect x="622" y="330" width="72" height="4" rx="2" fill="#243043"/>
+    <rect x="622" y="342" width="48" height="4" rx="2" fill="#243043"/>
+    <g class="card-active-3">
+      <rect x="610" y="304" width="104" height="56" rx="8" stroke="#a3e635" stroke-width="1.5" filter="url(#glow-soft)"/>
+      <rect x="610" y="314" width="3.5" height="36" rx="1.75" fill="#a3e635"/>
+      <rect x="622" y="318" width="58" height="4" rx="2" fill="#bef264"/>
+      <rect x="622" y="330" width="72" height="4" rx="2" fill="#64748b"/>
+      <rect x="622" y="342" width="48" height="4" rx="2" fill="#475569"/>
+    </g>
+  </g>
+
+  <!-- Conexões dos cartões -> contexto reunido para o modelo de linguagem -->
+  <g stroke="url(#ctx-grad)" stroke-width="1.7" stroke-linecap="round" filter="url(#glow-soft)">
+    <path class="ctx-draw" pathLength="100" d="M 714,184 C 756,184 756,242 786,250"/>
+    <path class="ctx-draw" pathLength="100" d="M 714,258 L 786,258"/>
+    <path class="ctx-draw" pathLength="100" d="M 714,332 C 756,332 756,274 786,266"/>
+  </g>
+
+  <!-- Partículas convergindo no contexto do LLM -->
+  <g fill="#cffafe" filter="url(#glow-soft)">
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.65;0.76;1" keyPoints="0;0;1;1"><mpath href="#p-ctx-1"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.64;0.66;0.75;0.78;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.66;0.77;1" keyPoints="0;0;1;1"><mpath href="#p-ctx-2"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.65;0.67;0.76;0.79;1" values="0;0;1;1;0;0"/>
+    </circle>
+    <circle r="3.4" opacity="0">
+      <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.67;0.78;1" keyPoints="0;0;1;1"><mpath href="#p-ctx-3"/></animateMotion>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.66;0.68;0.77;0.80;1" values="0;0;1;1;0;0"/>
+    </circle>
+  </g>
+
+  <!-- Módulo de Contexto / Modelo de Linguagem (direita) -->
+  <g>
+    <!-- Base escura -->
+    <rect x="786" y="206" width="84" height="104" rx="14" fill="#101620" stroke="#2c3a4f" stroke-width="1.3"/>
+    <!-- 3 faixas de contexto reunidas -->
+    <rect x="802" y="224" width="52" height="5" rx="2.5" fill="#243043"/>
+    <rect x="802" y="236" width="52" height="5" rx="2.5" fill="#243043"/>
+    <rect x="802" y="248" width="52" height="5" rx="2.5" fill="#243043"/>
+    <!-- Núcleo abstrato do modelo -->
+    <polygon points="828,266 842,280 828,294 814,280" stroke="#334155" stroke-width="1.4" fill="#141c28"/>
+    <circle cx="828" cy="280" r="3.5" fill="#334155"/>
+
+    <!-- Estado ativado (contexto reunido) -->
+    <g class="llm-active">
+      <rect x="786" y="206" width="84" height="104" rx="14" stroke="#22d3ee" stroke-width="1.6" filter="url(#glow-soft)"/>
+      <rect x="802" y="224" width="52" height="5" rx="2.5" fill="#a3e635" filter="url(#glow-soft)"/>
+      <rect x="802" y="236" width="52" height="5" rx="2.5" fill="#bef264" filter="url(#glow-soft)"/>
+      <rect x="802" y="248" width="52" height="5" rx="2.5" fill="#67e8f9" filter="url(#glow-soft)"/>
+      <polygon points="828,266 842,280 828,294 814,280" stroke="#22d3ee" stroke-width="1.5" fill="#0f2230" filter="url(#glow-soft)"/>
+      <circle cx="828" cy="280" r="4.5" fill="#a3e635" filter="url(#glow-strong)"/>
+      <!-- Pulso discreto de saída -->
+      <path d="M 876,246 A 20,20 0 0,1 876,270" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 884,238 A 30,30 0 0,1 884,278" stroke="#a3e635" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+    </g>
+  </g>
+</svg>
