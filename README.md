@@ -29,11 +29,30 @@ Construo soluções que conectam modelos de linguagem, recuperação estruturada
 
 ### Automação com n8n
 
+Uso o n8n para conectar APIs e automatizar tarefas em fluxos visuais. No **Zeus**, o workflow consulta a API da NASA e organiza eventos solares no Google Sheets. Também aplico a ferramenta em projetos de análise e chatbot.
+
 <p align="center">
   <a href="https://matheusele.github.io/portfolio/n8n.html">
     <img src="./assets/n8n-workflow.svg" width="100%" alt="Demonstração animada de um workflow n8n: Webhook, Process Data e Response. Clique para explorar a demonstração interativa." />
   </a>
 </p>
+
+**Repositórios com n8n:** [Explosões Solares — Zeus](https://github.com/MATHEUSele/explo-es-solares-n8n-zeus) · `analise-de-a-es-n8n` · `chat-bot-n8n-icmbio` · `n8n-repository-`  
+Os três últimos são privados.
+
+---
+
+### Busca vetorial e projetos com RAG
+
+Em um sistema RAG, documentos são convertidos em embeddings e armazenados para busca. A consulta recupera os trechos mais relevantes, que seguem como contexto para o modelo de linguagem.
+
+<p align="center">
+  <img src="./assets/rag-vector-search.svg" width="100%" alt="Animação conceitual de embeddings atravessando camadas de busca vetorial; o ramo selecionado conduz os trechos relevantes ao contexto do RAG." />
+</p>
+
+| Projeto | O que exploro |
+| :--- | :--- |
+| **RAG Foundation Architecture** | Fundamentos e arquitetura de recuperação aumentada por geração. Repositório privado: `rag-foundation-aruiteture-`. |
 
 ---
 
