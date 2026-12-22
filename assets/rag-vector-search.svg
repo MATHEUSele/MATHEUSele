@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+<title id="title">Vetores e recuperação para RAG</title>
+<desc id="desc">Pontos coloridos sobem de uma coleção de vetores, atravessam camadas de busca e apenas o ramo mais relevante segue até os trechos recuperados.</desc>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#7c879a" opacity=".22"/></pattern><filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>
+ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+ .layer{fill:#171a22;fill-opacity:.93;stroke:#626a78;stroke-width:1.6}
+ .source{animation:rise 5s ease-in-out infinite}
+ @keyframes rise{0%,8%{transform:translateY(42px);opacity:.1}18%{opacity:1}68%{opacity:1}78%,100%{transform:translateY(-92px);opacity:0}}
+ .branch{stroke-dasharray:4 6;stroke:#414a5b;stroke-width:1.4;fill:none}
+ .chosen{stroke:#a3e635;stroke-width:2;stroke-dasharray:6 5;fill:none;animation:dash 1.3s linear infinite}
+ @keyframes dash{to{stroke-dashoffset:-22}}
+ .pt{animation:rise 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}.pt{opacity:1}}
+</style>
+<rect x="1" y="1" width="898" height="338" rx="16" fill="#121212" stroke="#343a46" stroke-width="2"/>
+<rect x="2" y="2" width="896" height="336" rx="15" fill="url(#dots)"/>
+<text x="28" y="34" font-size="15" font-weight="700" fill="#a3e635">RAG · BUSCA VETORIAL</text>
+<text x="28" y="55" font-size="12" fill="#9ca3af">Vetores recuperados → ramo mais relevante → contexto para o LLM</text>
+<!-- branches up to selection -->
+<path class="branch" d="M450 254 172 188 450 121"/><path class="branch" d="M450 254 728 188 450 121"/>
+<path class="branch" d="M450 188 246 135 450 82"/><path class="branch" d="M450 188 654 135 450 82"/>
+<path class="chosen" d="M450 254 450 188 450 121 450 82 450 68"/>
+<!-- slabs -->
+<g><path class="layer" d="M450 229 840 254 450 280 60 254Z"/><path class="layer" d="M450 174 840 199 450 225 60 199Z"/><path class="layer" d="M450 119 840 144 450 170 60 144Z"/><path class="layer" d="M450 64 840 89 450 115 60 89Z"/></g>
+<!-- source dots at bottom -->
+<g class="source">
+<circle class="pt" cx="300" cy="237" r="4" fill="#f97360" style="animation-delay:.1s"/><circle class="pt" cx="336" cy="248" r="3.5" fill="#38bdf8" style="animation-delay:.5s"/><circle class="pt" cx="380" cy="242" r="4" fill="#d946ef" style="animation-delay:.9s"/><circle class="pt" cx="415" cy="253" r="3.5" fill="#fbbf24" style="animation-delay:1.2s"/><circle class="pt" cx="452" cy="238" r="4" fill="#a3e635" style="animation-delay:1.5s"/><circle class="pt" cx="488" cy="250" r="3.5" fill="#38bdf8" style="animation-delay:1.8s"/><circle class="pt" cx="525" cy="239" r="4" fill="#fb7185" style="animation-delay:2.1s"/><circle class="pt" cx="560" cy="249" r="3.5" fill="#c084fc" style="animation-delay:2.4s"/>
+</g>
+<rect x="374" y="12" width="152" height="42" rx="10" fill="#1d2518" stroke="#a3e635"/>
+<text x="450" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#d9f99d">TRECHOS RECUPERADOS</text><text x="450" y="45" text-anchor="middle" font-size="10" fill="#a3e635">contexto relevante</text>
+<text x="76" y="316" font-size="12" fill="#aab4c5">Coleção de embeddings</text><text x="704" y="316" font-size="12" fill="#a3e635">Ramo selecionado</text>
+</svg>
